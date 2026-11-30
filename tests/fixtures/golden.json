@@ -1,0 +1,302 @@
+{
+    "http": {
+        "create_minimal": {
+            "status": 201,
+            "body": {
+                "email": "a@jauntin.com",
+                "data": {
+                    "excludedActivities": true,
+                    "averageDailyAttendance": 40,
+                    "additionalEmails": []
+                }
+            }
+        },
+        "create_with_additional": {
+            "status": 201,
+            "body": {
+                "email": "a@jauntin.com",
+                "data": {
+                    "excludedActivities": true,
+                    "averageDailyAttendance": 40,
+                    "additionalEmails": [
+                        "b@jauntin.com",
+                        "c@jauntin.com"
+                    ]
+                }
+            }
+        },
+        "create_empty": {
+            "status": 422,
+            "body": {
+                "message": "The email field is required. (and 2 more errors)",
+                "errors": {
+                    "email": [
+                        "The email field is required."
+                    ],
+                    "data": [
+                        "The data field is required."
+                    ],
+                    "averageDailyAttendance": [
+                        "The average daily attendance field is required."
+                    ]
+                }
+            }
+        },
+        "create_bad_email": {
+            "status": 422,
+            "body": {
+                "message": "The email field must be a valid email address.",
+                "errors": {
+                    "email": [
+                        "The email field must be a valid email address."
+                    ]
+                }
+            }
+        },
+        "create_bad_data": {
+            "status": 422,
+            "body": {
+                "message": "The average daily attendance field must not be greater than 100.",
+                "errors": {
+                    "averageDailyAttendance": [
+                        "The average daily attendance field must not be greater than 100."
+                    ]
+                }
+            }
+        },
+        "create_too_many_additional": {
+            "status": 422,
+            "body": {
+                "message": "The additional emails field must not have more than 4 items.",
+                "errors": {
+                    "additionalEmails": [
+                        "The additional emails field must not have more than 4 items."
+                    ]
+                }
+            }
+        },
+        "create_duplicate_additional": {
+            "status": 422,
+            "body": {
+                "message": "The additionalEmails.0 field has a duplicate value. (and 1 more error)",
+                "errors": {
+                    "additionalEmails.0": [
+                        "The additionalEmails.0 field has a duplicate value."
+                    ],
+                    "additionalEmails.1": [
+                        "The additionalEmails.1 field has a duplicate value."
+                    ]
+                }
+            }
+        },
+        "create_additional_same_as_primary": {
+            "status": 422,
+            "body": {
+                "message": "The additionalEmails.0 field and email must be different.",
+                "errors": {
+                    "additionalEmails.0": [
+                        "The additionalEmails.0 field and email must be different."
+                    ]
+                }
+            }
+        },
+        "create_additional_invalid": {
+            "status": 422,
+            "body": {
+                "message": "The additionalEmails.0 field must be a valid email address.",
+                "errors": {
+                    "additionalEmails.0": [
+                        "The additionalEmails.0 field must be a valid email address."
+                    ]
+                }
+            }
+        },
+        "create_additional_not_array": {
+            "status": 422,
+            "body": {
+                "message": "The additional emails field must be an array. (and 1 more error)",
+                "errors": {
+                    "additionalEmails": [
+                        "The additional emails field must be an array.",
+                        "The additional emails field must not have more than 4 items."
+                    ]
+                }
+            }
+        },
+        "get_valid": {
+            "status": 200,
+            "body": {
+                "email": "a@jauntin.com",
+                "data": {
+                    "excludedActivities": true,
+                    "averageDailyAttendance": 40,
+                    "additionalEmails": [
+                        "b@jauntin.com"
+                    ]
+                }
+            }
+        },
+        "get_valid_opened_at_set": {
+            "status": 0,
+            "body": true
+        },
+        "get_missing": {
+            "status": 404,
+            "body": ""
+        },
+        "get_expired": {
+            "status": 404,
+            "body": ""
+        },
+        "get_invalid_stored_data": {
+            "status": 422,
+            "body": {
+                "message": "The average daily attendance field must not be greater than 100.",
+                "errors": {
+                    "averageDailyAttendance": [
+                        "The average daily attendance field must not be greater than 100."
+                    ]
+                }
+            }
+        }
+    },
+    "routes": [
+        {
+            "methods": [
+                "GET",
+                "HEAD"
+            ],
+            "uri": "api/v1/quote/progress/{hash}",
+            "name": "GET_QUOTE_PROGRESS",
+            "action": "Jauntin\\SavingQuote\\Http\\Controllers\\QuoteProgressController@single",
+            "middleware": [
+                "api"
+            ]
+        },
+        {
+            "methods": [
+                "POST"
+            ],
+            "uri": "api/v1/quote/progress",
+            "name": "CREATE_QUOTE_PROGRESS",
+            "action": "Jauntin\\SavingQuote\\Http\\Controllers\\QuoteProgressController@create",
+            "middleware": [
+                "api"
+            ]
+        }
+    ],
+    "schema": [
+        {
+            "name": "id",
+            "type": "varchar",
+            "nullable": false,
+            "default": null
+        },
+        {
+            "name": "email",
+            "type": "varchar",
+            "nullable": false,
+            "default": null
+        },
+        {
+            "name": "data",
+            "type": "text",
+            "nullable": false,
+            "default": null
+        },
+        {
+            "name": "expire_at",
+            "type": "datetime",
+            "nullable": false,
+            "default": "CURRENT_TIMESTAMP"
+        },
+        {
+            "name": "opened_at",
+            "type": "datetime",
+            "nullable": true,
+            "default": null
+        },
+        {
+            "name": "created_at",
+            "type": "datetime",
+            "nullable": true,
+            "default": null
+        },
+        {
+            "name": "updated_at",
+            "type": "datetime",
+            "nullable": true,
+            "default": null
+        },
+        {
+            "name": "additional_emails",
+            "type": "text",
+            "nullable": true,
+            "default": null
+        }
+    ],
+    "config": {
+        "expire": {
+            "unit": "day",
+            "value": 7,
+            "grace_period": 0
+        },
+        "max_additional_emails": 4,
+        "mailable": null,
+        "validator": null
+    },
+    "migrations": {
+        "rollback": 0,
+        "migrate": 0,
+        "schema_after_remigrate": [
+            {
+                "name": "id",
+                "type": "varchar",
+                "nullable": false,
+                "default": null
+            },
+            {
+                "name": "email",
+                "type": "varchar",
+                "nullable": false,
+                "default": null
+            },
+            {
+                "name": "data",
+                "type": "text",
+                "nullable": false,
+                "default": null
+            },
+            {
+                "name": "expire_at",
+                "type": "datetime",
+                "nullable": false,
+                "default": "CURRENT_TIMESTAMP"
+            },
+            {
+                "name": "opened_at",
+                "type": "datetime",
+                "nullable": true,
+                "default": null
+            },
+            {
+                "name": "created_at",
+                "type": "datetime",
+                "nullable": true,
+                "default": null
+            },
+            {
+                "name": "updated_at",
+                "type": "datetime",
+                "nullable": true,
+                "default": null
+            },
+            {
+                "name": "additional_emails",
+                "type": "text",
+                "nullable": true,
+                "default": null
+            }
+        ]
+    }
+}

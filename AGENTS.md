@@ -33,4 +33,6 @@ Run inside app container at `/workspace/saving-quote`:
 
 Testbench + SQLite in-memory. `tests/SavingQuoteTestCase.php` mock `QuoteProgressValidationRules`; tests needing mail use `Mail::fake()`.
 
+`GoldenBaselineTest` compare consumer-visible behaviour (HTTP bodies, routes, schema, config) to `tests/fixtures/golden.json`. Red after intended change: delete fixture, rerun twice, review fixture diff in PR.
+
 CI run PHPUnit with both `--prefer-lowest` and `--prefer-stable`. Code must work on lowest versions `composer.json` allow. On PRs, CI run Pint, push fix commit — pull before push again.
