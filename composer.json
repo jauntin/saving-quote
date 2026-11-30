@@ -23,7 +23,8 @@
     "larastan/larastan": "^3.2",
     "laravel/pint": "^1.21.2",
     "orchestra/testbench": "^10.1 || ^11.0",
-    "phpunit/phpunit": "^11.5.50 || ^12.5.8"
+    "phpunit/phpunit": "^11.5.50 || ^12.5.8",
+    "spatie/phpunit-snapshot-assertions": "^5.4"
   },
   "autoload": {
     "psr-4": {

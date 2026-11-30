@@ -7,21 +7,22 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Testing\TestResponse;
 use Jauntin\SavingQuote\Models\QuoteProgress;
+use Spatie\Snapshots\MatchesSnapshots;
 use Tests\SavingQuoteTestCase;
 
 /**
  * Snapshot of package behaviour consumers see. Guards framework upgrades.
- * Delete tests/fixtures/golden.json and rerun to regenerate after an intended change.
+ * Update after an intended change: UPDATE_SNAPSHOTS=true vendor/bin/phpunit.
  */
 class GoldenBaselineTest extends SavingQuoteTestCase
 {
-    private const FIXTURE = __DIR__.'/../fixtures/golden.json';
+    use MatchesSnapshots;
 
     private const DATA = ['excludedActivities' => true, 'averageDailyAttendance' => 40];
 
     public function test_behaviour_matches_golden_baseline(): void
     {
-        $actual = [
+        $this->assertMatchesJsonSnapshot([
             'http' => $this->httpSnapshot(),
             'routes' => $this->routesSnapshot(),
             'schema' => $this->schemaSnapshot(),
@@ -31,15 +32,7 @@ class GoldenBaselineTest extends SavingQuoteTestCase
                 'migrate' => $this->artisan('migrate')->run(),
                 'schema_after_remigrate' => $this->schemaSnapshot(),
             ],
-        ];
-        $json = json_encode($actual, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES).PHP_EOL;
-
-        if (! file_exists(self::FIXTURE)) {
-            file_put_contents(self::FIXTURE, $json);
-            $this->markTestIncomplete('Golden fixture written. Rerun to compare.');
-        }
-
-        $this->assertSame(file_get_contents(self::FIXTURE), $json);
+        ]);
     }
 
     /** @return array<string, array{status: int, body: mixed}> */
