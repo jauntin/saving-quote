@@ -21,13 +21,9 @@ Service provider auto-load `database/migrations`; consumers run `php artisan mig
 
 ## Commands
 
-Run inside app container at `/workspace/saving-quote`:
-
 - `vendor/bin/phpunit`
 - `vendor/bin/pint --test`
 - `vendor/bin/phpstan` (level 8 on `src`, Larastan)
-
-`composer.lock` and `vendor/` gitignored. "Composer detected issues in your platform" error = `vendor/` built on different PHP. Run `composer update` in container.
 
 ## Tests and CI
 
