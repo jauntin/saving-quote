@@ -16,15 +16,15 @@
   ],
   "homepage": "https://github.com/jauntin/saving-quote",
   "require": {
-    "php": ">=8.3 <8.4",
-    "laravel/framework": "^10.0 || ^11.0 || ^12.0"
+    "php": "^8.3",
+    "laravel/framework": "^12.0 || ^13.0"
   },
   "require-dev": {
-    "doctrine/dbal": "^3.6",
-    "larastan/larastan": "^2.9.7 || ^3.2",
+    "larastan/larastan": "^3.2",
     "laravel/pint": "^1.21.2",
-    "orchestra/testbench": "^8.23.2 || ^9.0 || ^10.1",
-    "phpunit/phpunit": "^10.5.20 || ^11.5.15"
+    "orchestra/testbench": "^10.1 || ^11.0",
+    "phpunit/phpunit": "^11.5.50 || ^12.5.8",
+    "spatie/phpunit-snapshot-assertions": "^5.4"
   },
   "autoload": {
     "psr-4": {
