@@ -44,16 +44,19 @@ class QuoteProgressController extends BaseController
 
     public function create(Request $request, QuoteProgressService $service, QuoteProgressValidationRules $validator): JsonResponse
     {
-        $request->merge($validator->transformData($request->input('data') ?? []));
+        $input = [
+            ...$request->only(['email', 'additionalEmails', 'data']),
+            ...$validator->transformData($request->input('data') ?? []),
+        ];
 
-        $request->validate([
+        Validator::make($input, [
             'email' => ['required', 'email'],
             'additionalEmails' => ['sometimes', 'array', 'max:'.config('saving-quote.max_additional_emails')],
             'additionalEmails.*' => ['required', 'email', 'distinct', 'different:email'],
             'data' => ['required', 'array'],
-            ...$validator->rules($request->all()),
-        ]);
-        $quoteProgress = $service->create($request->toArray());
+            ...$validator->rules($input),
+        ])->validate();
+        $quoteProgress = $service->create($input);
 
         return new JsonResponse((new QuoteResource($quoteProgress))->toArray(), 201);
     }
