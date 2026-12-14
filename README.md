@@ -33,6 +33,8 @@ additionalEmails - optional, array of emails, max length set by max_additional_e
 data - required, valid json
 ```
 
+The consumer rules (`validator` config) apply only to the result of `transformData(data)`. Other top-level request fields are ignored and are not saved.
+
 `additionalEmails` is optional; when omitted, the mailable is only sent to `email`.
 
 `GET /api/v1/quote/progress/{hash}`

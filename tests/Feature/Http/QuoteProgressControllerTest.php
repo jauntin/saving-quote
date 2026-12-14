@@ -83,6 +83,19 @@ class QuoteProgressControllerTest extends SavingQuoteTestCase
             ->assertStatus(422);
     }
 
+    public function test_create_quote_progress_ignores_fields_outside_data(): void
+    {
+        $this->postJson(route(RouteNames::CREATE_QUOTE_PROGRESS, [
+            'email' => 'daryna@jauntin.com',
+            'data' => ['state' => ['step' => 1]],
+            'averageDailyAttendance' => 40,
+        ], false), ['Accept' => 'application/json'])
+            ->assertStatus(422)
+            ->assertJsonValidationErrors('averageDailyAttendance');
+
+        $this->assertDatabaseCount('quote_progresses', 0);
+    }
+
     public function test_create_quote_progress_with_additional_emails(): void
     {
         $this->postJson(route(RouteNames::CREATE_QUOTE_PROGRESS, [
